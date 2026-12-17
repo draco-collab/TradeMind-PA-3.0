@@ -106,7 +106,7 @@ def render_dashboard():
 
         st.dataframe(
             recent_trades,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 

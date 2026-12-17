@@ -17,7 +17,11 @@ def ask_trademind(question):
         }
 
     try:
+        print("STEP 1: Connecting to Hindsight...")
         memories = recall_experiences(question)
+        print("STEP 2: Hindsight recall completed.")
+
+        
 
         memory_texts = [
             memory["text"]
@@ -25,10 +29,15 @@ def ask_trademind(question):
             if memory.get("text")
         ]
 
+        print("STEP 3: Sending request to Gemini...")
+
         answer = generate_response(
             question=question,
             memories=memory_texts
         )
+
+        print("STEP 4: Gemini response received.")
+
 
         return {
             "success": True,
@@ -86,14 +95,17 @@ def save_trade_and_remember(trade):
             "message": "Trade saved and remembered successfully."
         }
 
+        
+        
     except Exception as error:
+        import traceback
+        traceback.print_exc()
+
         return {
             "success": False,
-            "saved": "unknown",
-            "memory_saved": False,
-            "message": (
-                "An error occurred while saving or remembering "
-                "the trade. Check the error details."
-            ),
+            "answer": "Unable to process your request .Please check the terminal.",
+            "memories": [],
             "error": type(error).__name__
         }
+
+

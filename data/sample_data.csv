@@ -6,3 +6,8 @@ date,symbol,trade_type,entry_price,exit_price,quantity,profit_loss,strategy,risk
 2026-12-17 21:36:05,TEST02,buy,200.0,210.0,2,20.0,breakout strategy,follow predefined risk limit,
 2026-12-17 21:36:38,TEST02,buy,200.0,210.0,2,20.0,breakout strategy,follow predefined risk limit,"record the plan before entering the simulated trade
 "
+2026-12-17 22:02:13,DEMO,buy,100.0,110.0,2,20.0,planned entry ,follow prdedefined risk limit,"follow the trading plan
+"
+2026-12-17 22:14:08,DEMO,buy,100.0,110.0,2,20.0,Test strategy,Predefined risk limit,Sample simulated trade
+2026-12-17 22:15:35,MEMORYTEST,buy,100.0,115.0,2,30.0,Test strategy,Follow predefined risk limit,Testing automatic memory storage
+2026-12-17 22:31:36,MEMORYTEST,buy,100.0,115.0,2,30.0,Test strategy,Follow predefined risk limit,Testing automatic memory storage

@@ -10,7 +10,11 @@ def create_gemini_client():
     if not api_key:
         raise ValueError("Gemini API key missing from .env")
 
-    return genai.Client(api_key=api_key)
+    return genai.Client(
+        api_key=api_key,
+        http_options={"timeout": 30000}
+    )
+
 import time
 
 
