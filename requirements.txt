@@ -1,0 +1,6 @@
+streamlit
+hindsight-client
+google-genai
+python-dotenv
+pandas
+plotly
