@@ -30,8 +30,16 @@ def get_analytics():
     wins = int((pnl > 0).sum())
     losses = int((pnl < 0).sum())
 
+    normalized_strategy = (
+        df["strategy"]
+        .fillna("")
+        .astype(str)
+        .str.strip()
+        .replace("", "Unspecified")
+    )
     strategy_performance = (
-        df.groupby("strategy")["profit_loss"]
+        df.assign(_normalized_strategy=normalized_strategy)
+        .groupby("_normalized_strategy", sort=True)["profit_loss"]
         .sum()
         .round(2)
         .to_dict()

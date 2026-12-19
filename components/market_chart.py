@@ -187,13 +187,24 @@ def build_market_candlestick_figure(
         "rgba(20, 90, 66, 0.78)" if up else "rgba(170, 36, 56, 0.78)"
         for up in is_up
     ]
+    candle_hover_text = [
+        (
+            f"<b>{row.timestamp}</b><br>"
+            f"Open (Sim): {row.open:,.2f}<br>"
+            f"High (Sim): {row.high:,.2f}<br>"
+            f"Low (Sim): {row.low:,.2f}<br>"
+            f"Close (Sim): {row.close:,.2f}<br>"
+            f"Volume (Sim): {row.volume:,}"
+        )
+        for row in df.itertuples(index=False)
+    ]
 
     fig = make_subplots(
         rows=2,
         cols=1,
         shared_xaxes=True,
-        vertical_spacing=0.05,
-        row_heights=[0.74, 0.26],
+        vertical_spacing=0.10,
+        row_heights=[0.70, 0.30],
     )
 
     fig.add_trace(
@@ -204,6 +215,8 @@ def build_market_candlestick_figure(
             low=df["low"],
             close=df["close"],
             name=f"{norm_symbol} (Simulated)",
+            hovertext=candle_hover_text,
+            hoverinfo="text",
             increasing=dict(
                 line=dict(color=PALETTE["royal_green"], width=1.2),
                 fillcolor=PALETTE["royal_green"],
@@ -243,30 +256,40 @@ def build_market_candlestick_figure(
         col=1,
     )
 
+    x_nticks = 5
+
     fig.update_layout(
         title=dict(
-            text=f"{norm_symbol} • {tf_hint} (Simulated)",
-            font=dict(size=15, color=PALETTE["main_text"]),
-            x=0.01,
-            y=0.98,
+            text=f"{norm_symbol} ({norm_timeframe}) • Simulated Market Chart",
+            font=dict(size=13, color=PALETTE["main_text"]),
+            x=0.5,
+            xref="container",
+            y=0.97,
+            yref="container",
+            xanchor="center",
+            yanchor="top",
+            automargin=True,
         ),
-        height=470,
+        height=560,
+        autosize=True,
+        hovermode="closest",
         paper_bgcolor=PALETTE["pearl_white"],
         plot_bgcolor=PALETTE["pearl_white"],
         font=dict(color=PALETTE["main_text"], size=12),
-        margin=dict(l=16, r=16, t=56, b=18),
+        margin=dict(l=76, r=28, t=88, b=68),
         hoverlabel=dict(
             bgcolor=PALETTE["pearl_white"],
             bordercolor=PALETTE["royal_gold"],
-            font=dict(color=PALETTE["main_text"]),
+            font=dict(size=12, color=PALETTE["main_text"]),
+            align="left",
         ),
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=1.01,
-            xanchor="right",
-            x=0.99,
-            bgcolor="rgba(255, 255, 255, 0.85)",
+            y=1.02,
+            xanchor="left",
+            x=0.0,
+            bgcolor="rgba(255, 255, 255, 0.92)",
             bordercolor=PALETTE["champagne_gold"],
             borderwidth=1,
             font=dict(size=11, color=PALETTE["main_text"]),
@@ -277,26 +300,57 @@ def build_market_candlestick_figure(
 
     fig.update_xaxes(
         type="category",
-        nticks=8,
+        nticks=x_nticks,
+        tickangle=0,
+        ticklabelstandoff=8,
+        automargin=True,
         gridcolor=PALETTE["light_grey"],
         showline=True,
         linecolor="#D6DCE2",
         tickfont=dict(size=11, color=PALETTE["main_text"]),
     )
+    fig.update_xaxes(showticklabels=False, row=1, col=1)
+    fig.update_xaxes(
+        title=dict(
+            text="Session Timeline (Simulated)",
+            standoff=14,
+            font=dict(size=11.5, color="rgba(37, 48, 68, 0.78)"),
+        ),
+        row=2,
+        col=1,
+    )
     fig.update_yaxes(
-        title_text="Simulated Price",
+        title=dict(
+            text="Simulated Price",
+            standoff=14,
+            font=dict(size=12, color=PALETTE["main_text"]),
+        ),
+        nticks=6,
+        ticklabelstandoff=6,
+        automargin=True,
         gridcolor=PALETTE["light_grey"],
         showline=True,
         linecolor="#D6DCE2",
         tickformat=",.2f",
+        tickfont=dict(size=11, color=PALETTE["main_text"]),
         row=1,
         col=1,
     )
     fig.update_yaxes(
-        title_text="Volume",
+        title=dict(
+            text="Volume",
+            standoff=14,
+            font=dict(size=12, color=PALETTE["main_text"]),
+        ),
+        nticks=4,
+        ticklabelstandoff=6,
+        tickformat="~s",
+        rangemode="tozero",
+        automargin=True,
         gridcolor=PALETTE["light_grey"],
         showline=True,
         linecolor="#D6DCE2",
+        tickfont=dict(size=11, color=PALETTE["main_text"]),
         row=2,
         col=1,
     )
@@ -374,7 +428,7 @@ def render_market_overview() -> None:
             unsafe_allow_html=True,
         )
 
-        col_sym, col_tf = st.columns([1.4, 1.0])
+        col_sym, col_tf = st.columns([1.25, 1.0], gap="medium")
         with col_sym:
             selected_symbol = st.segmented_control(
                 "Simulated Symbol",
